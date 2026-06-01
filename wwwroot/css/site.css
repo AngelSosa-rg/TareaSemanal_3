@@ -1,0 +1,202 @@
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background: #f4f6f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+.navbar {
+    background: linear-gradient(90deg, #0d6efd, #0a58ca) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    padding: 12px 0;
+}
+
+.navbar-brand {
+    color: white !important;
+    font-weight: 700;
+    font-size: 22px;
+}
+
+.nav-link {
+    color: white !important;
+    font-weight: 500;
+    margin: 0 4px;
+    padding: 8px 14px !important;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+    .nav-link:hover {
+        background: rgba(255, 255, 255, 0.18);
+        color: #ffffff !important;
+    }
+
+.navbar-toggler {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.container {
+    margin-top: 30px;
+}
+
+main {
+    min-height: calc(100vh - 180px);
+}
+
+.card,
+.card-custom {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+    border: none;
+}
+
+h1,
+h2,
+h3 {
+    color: #0d6efd;
+    font-weight: 700;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0d6efd;
+    margin-bottom: 20px;
+}
+
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+    padding: 8px 14px;
+}
+
+.btn-primary {
+    background: #0d6efd;
+    border: none;
+}
+
+    .btn-primary:hover {
+        background: #0b5ed7;
+    }
+
+.btn-warning {
+    color: white;
+}
+
+.btn-info {
+    color: white;
+}
+
+.table {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.06);
+}
+
+    .table thead {
+        background: #0d6efd;
+        color: white;
+    }
+
+    .table th {
+        font-weight: 600;
+    }
+
+    .table td,
+    .table th {
+        vertical-align: middle;
+        padding: 14px;
+    }
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid #ced4da;
+}
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.25);
+    }
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.badge {
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.footer {
+    background: #ffffff;
+    border-top: 1px solid #ddd;
+    padding: 15px 0;
+    margin-top: 40px;
+    text-align: center;
+    color: #666;
+}
+
+.table-responsive {
+    border-radius: 14px;
+    overflow-x: auto;
+}
+
+.tabla-clientes {
+    min-width: 1500px;
+    font-size: 14px;
+}
+
+    .tabla-clientes th,
+    .tabla-clientes td {
+        white-space: nowrap;
+        padding: 12px;
+    }
+
+.acciones-tabla {
+    min-width: 230px;
+}
+
+    .acciones-tabla .btn {
+        margin-right: 4px;
+        margin-bottom: 4px;
+    }

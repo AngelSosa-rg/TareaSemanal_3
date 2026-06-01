@@ -1,0 +1,69 @@
+﻿@model IEnumerable<TareaSemanal_3.Models.FacturaModel>
+
+@{
+    ViewData["Title"] = "Facturas";
+}
+
+<div class="card-custom">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="page-title">Listado de Facturas</h1>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Nueva Factura
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered">
+            <thead>
+                <tr>
+                    <th>Fecha Factura</th>
+                    <th>Subtotal</th>
+                    <th>IVA</th>
+                    <th>Total</th>
+                    <th>Método de Pago</th>
+                    <th>Estado</th>
+                    <th>Cliente</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.FechaFactura)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Subtotal)</td>
+                        <td>@Html.DisplayFor(modelItem => item.IVA)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Total)</td>
+                        <td>@Html.DisplayFor(modelItem => item.MetodoPago)</td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                @Html.DisplayFor(modelItem => item.EstadoFactura)
+                            </span>
+                        </td>
+
+                        <td>@Html.DisplayFor(modelItem => item.Cliente.Apellidos)</td>
+
+                        <td class="acciones-tabla">
+                            <a asp-action="Edit" asp-route-id="@item.FacturaId" class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+
+                            <a asp-action="Details" asp-route-id="@item.FacturaId" class="btn btn-info btn-sm text-white">
+                                Detalles
+                            </a>
+
+                            <a asp-action="Delete" asp-route-id="@item.FacturaId" class="btn btn-danger btn-sm">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

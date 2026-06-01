@@ -1,0 +1,67 @@
+﻿@model IEnumerable<TareaSemanal_3.Models.PedidosModel>
+
+@{
+    ViewData["Title"] = "Pedidos";
+}
+
+<div class="card-custom">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="page-title">Listado de Pedidos</h1>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Nuevo Pedido
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered">
+            <thead>
+                <tr>
+                    <th>Descripción</th>
+                    <th>Fecha Pedido</th>
+                    <th>Cantidad</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                    <th>Cliente</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.Descripcion)</td>
+                        <td>@Html.DisplayFor(modelItem => item.FechaPedido)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Cantidad)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Total)</td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                @Html.DisplayFor(modelItem => item.Estado)
+                            </span>
+                        </td>
+
+                        <td>@Html.DisplayFor(modelItem => item.Cliente.Apellidos)</td>
+
+                        <td class="acciones-tabla">
+                            <a asp-action="Edit" asp-route-id="@item.PedidoId" class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+
+                            <a asp-action="Details" asp-route-id="@item.PedidoId" class="btn btn-info btn-sm text-white">
+                                Detalles
+                            </a>
+
+                            <a asp-action="Delete" asp-route-id="@item.PedidoId" class="btn btn-danger btn-sm">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

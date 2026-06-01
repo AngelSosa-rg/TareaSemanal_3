@@ -1,0 +1,88 @@
+﻿@model IEnumerable<TareaSemanal_3.Models.ClientesModel>
+
+@{
+    ViewData["Title"] = "Clientes";
+}
+
+<div class="card-custom">
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="page-title">Listado de Clientes</h1>
+
+        <a asp-action="Create" class="btn btn-primary">
+            Nuevo Cliente
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered tabla-clientes">
+            <thead>
+                <tr>
+                    <th>Nombres</th>
+                    <th>Apellidos</th>
+                    <th>Cédula</th>
+                    <th>Teléfono</th>
+                    <th>Email</th>
+                    <th>Dirección</th>
+                    <th>Ciudad</th>
+                    <th>Provincia</th>
+                    <th>País</th>
+                    <th>Fecha Nacimiento</th>
+                    <th>Género</th>
+                    <th>Estado Civil</th>
+                    <th>Ocupación</th>
+                    <th>Empresa</th>
+                    <th>Estado</th>
+                    <th>Fecha Registro</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.Nombres)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Apellidos)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Cedula)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Telefono)</td>
+                        <td>
+                            <a href="mailto:@item.Email">
+                                @Html.DisplayFor(modelItem => item.Email)
+                            </a>
+                        </td>
+                        <td>@Html.DisplayFor(modelItem => item.Direccion)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Ciudad)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Provincia)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Pais)</td>
+                        <td>@Html.DisplayFor(modelItem => item.FechaNacimiento)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Genero)</td>
+                        <td>@Html.DisplayFor(modelItem => item.EstadoCivil)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Ocupacion)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Empresa)</td>
+                        <td>
+                            <span class="badge bg-success">
+                                @Html.DisplayFor(modelItem => item.EstadoCliente)
+                            </span>
+                        </td>
+                        <td>@Html.DisplayFor(modelItem => item.FechaRegistro)</td>
+                        <td class="acciones-tabla">
+                            <a asp-action="Edit" asp-route-id="@item.ClienteId" class="btn btn-warning btn-sm">
+                                Editar
+                            </a>
+
+                            <a asp-action="Details" asp-route-id="@item.ClienteId" class="btn btn-info btn-sm text-white">
+                                Detalles
+                            </a>
+
+                            <a asp-action="Delete" asp-route-id="@item.ClienteId" class="btn btn-danger btn-sm">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
